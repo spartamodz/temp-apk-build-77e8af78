@@ -1,0 +1,6 @@
+{
+  "name": "IL2CPP Dumper",
+  "description": "Comprehensive mobile utility to decompile Unity game assemblies. Parses global-metadata.dat and libil2cpp.so to reconstruct namespaces, assemblies, classes, methods, and properties to generate dump.cs",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

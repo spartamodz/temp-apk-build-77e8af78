@@ -1,0 +1,29 @@
+name: Build Android APK
+on:
+  workflow_dispatch:
+    inputs:
+      javaVersion:
+        description: 'Java version'
+        default: '17'
+        type: choice
+        options: [8, 11, 17, 21]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: ${{ inputs.javaVersion }}
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew || true
+      - name: Build with Gradle
+        run: ./gradlew assembleDebug || ./gradlew assemble || gradle assemble
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-apk
+          path: |
+            **/build/outputs/apk/**/*.apk
